@@ -1,0 +1,16 @@
+# Python
+backend/venv/
+**/__pycache__/
+*.pyc
+
+# Secrets — never commit real env files
+.env
+*.env
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Docker / logs
+*.log

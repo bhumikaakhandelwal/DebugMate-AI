@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DebugMate AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">&gt;_</span>
+    <span class="brand-name">DebugMate<span class="brand-ai">AI</span></span>
+  </div>
+  <span class="topbar-sub">paste an error, get a diagnosis</span>
+</header>
+
+<main class="workspace">
+
+  <section class="pane pane-input">
+    <div class="pane-label"><span class="dot dot-neutral"></span>input</div>
+    <textarea
+      id="input-text"
+      placeholder="> paste a stack trace, error message, or code snippet..."
+      spellcheck="false"
+    ></textarea>
+
+    <div class="input-footer">
+      <span id="lang-hint" class="lang-hint"></span>
+      <button id="diagnose-btn" class="btn btn-primary">
+        <span class="btn-label">Diagnose</span>
+        <span class="btn-spinner" hidden></span>
+      </button>
+    </div>
+
+    <p id="error-banner" class="error-banner" hidden></p>
+  </section>
+
+  <section class="pane pane-output">
+    <div class="pane-label"><span class="dot dot-neutral"></span>diagnosis</div>
+
+    <div id="output-empty" class="output-empty">
+      <p>Nothing to show yet.</p>
+      <p class="dim">Diagnosis will stream in here, section by section.</p>
+    </div>
+
+    <div id="output-sections" class="output-sections" hidden>
+      <div class="section" id="section-error">
+        <div class="section-head"><span class="dot dot-error"></span>Detected Error</div>
+        <div class="section-body" id="body-error"></div>
+      </div>
+      <div class="section" id="section-cause">
+        <div class="section-head"><span class="dot dot-cause"></span>Possible Cause</div>
+        <div class="section-body" id="body-cause"></div>
+      </div>
+      <div class="section" id="section-fix">
+        <div class="section-head"><span class="dot dot-fix"></span>Suggested Fix</div>
+        <div class="section-body" id="body-fix"></div>
+      </div>
+      <div class="section" id="section-confidence">
+        <div class="section-head"><span class="dot dot-confidence"></span>Confidence</div>
+        <div class="section-body" id="body-confidence"></div>
+      </div>
+    </div>
+
+    <div id="followup-controls" class="followup-controls" hidden>
+      <button id="btn-generate-fix" class="btn btn-secondary">Generate Fixed Code</button>
+      <button id="btn-explain-why" class="btn btn-secondary">Explain Why</button>
+    </div>
+
+    <div id="followup-output" class="followup-output" hidden>
+      <div class="section-head" id="followup-head"><span class="dot dot-fix"></span>Result</div>
+      <div class="section-body" id="followup-body"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>DebugMate AI supports Python, Java, JavaScript, C++, and C — auto-detected.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

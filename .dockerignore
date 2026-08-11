@@ -1,0 +1,12 @@
+# Never send these into the Docker build context — keeps builds fast
+# and prevents secrets/local junk from accidentally ending up in the image.
+backend/venv/
+**/__pycache__/
+*.pyc
+.env
+*.env
+.git/
+.gitignore
+.vscode/
+.DS_Store
+Thumbs.db
